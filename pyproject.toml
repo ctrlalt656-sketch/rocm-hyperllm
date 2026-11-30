@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rocm-hyperllm"
+version = "0.1.0"
+description = "High-Throughput LLM Serving & Quantization Engine Optimized for AMD ROCm and Instinct GPUs"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "ctrlalt656-sketch"}
+]
+keywords = ["amd-rocm", "llm-serving", "instinct-mi300x", "mi250", "pytorch-hip", "continuous-batching"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+    "torch>=2.0.0",
+    "fastapi>=0.100.0",
+    "uvicorn>=0.22.0",
+    "pydantic>=2.0.0",
+    "numpy>=1.24.0",
+]
+
+[project.scripts]
+rocm-hyperllm = "rocm_hyperllm.cli:main"

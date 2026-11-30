@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  rocm-hyperllm:
+    build: .
+    ports:
+      - "8000:8000"
+    devices:
+      - "/dev/kfd:/dev/kfd"
+      - "/dev/dri:/dev/dri"
+    security_opt:
+      - seccomp:unconfined
+    group_add:
+      - video
+      - render
+    restart: unless-stopped
